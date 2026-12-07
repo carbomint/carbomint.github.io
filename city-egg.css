@@ -1,0 +1,94 @@
+/* Homepage-only styling for the hidden city signal. */
+.topline-secret {
+  appearance: none;
+  border: 0;
+  padding: 0 2px;
+  margin-left: 2px;
+  color: var(--orange);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 var(--ink);
+  transition: transform .16s steps(3, end), color .16s steps(3, end);
+}
+.topline-secret:hover,
+.topline-secret:focus-visible,
+.topline-secret.is-pinged {
+  color: var(--cyan-deep);
+  transform: rotate(45deg) scale(1.25);
+  outline: none;
+}
+.topline-secret:focus-visible { outline: 1px dashed var(--ink); outline-offset: 4px; }
+
+.city-signal[hidden] { display: none !important; }
+.city-signal {
+  position: fixed;
+  z-index: 1200;
+  right: max(18px, calc((100vw - 1180px) / 2));
+  bottom: 18px;
+  width: min(430px, calc(100vw - 28px));
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 9px 9px 0 rgba(23,23,23,.8);
+  animation: signal-arrive .22s steps(5, end) both;
+}
+@keyframes signal-arrive {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.city-signal-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 9px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: .14em;
+}
+.city-signal-bar button {
+  border: 0;
+  padding: 0 3px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.city-signal-body {
+  position: relative;
+  overflow: hidden;
+  padding: 19px 20px 21px;
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(23,23,23,.04) 3px 4px);
+}
+.city-signal-body::after {
+  content: "✳";
+  position: absolute;
+  right: 15px;
+  top: 16px;
+  color: var(--pink);
+  font-size: 48px;
+  opacity: .6;
+  animation: signal-star 8s linear infinite;
+}
+@keyframes signal-star { to { transform: rotate(360deg); } }
+.city-signal-kicker { margin: 0 0 6px; color: var(--cyan-deep); font-size: 9px; letter-spacing: .13em; font-weight: bold; }
+.city-signal-body h2 { position: relative; z-index: 1; margin: 0; font: 900 clamp(1.5rem, 5vw, 2.15rem)/1 var(--sans); letter-spacing: -.07em; }
+.city-signal-body h2 span { color: var(--orange); animation: signal-caret .8s steps(2, end) infinite; }
+@keyframes signal-caret { 50% { opacity: 0; } }
+.city-signal-body p:not(.city-signal-kicker) { position: relative; z-index: 1; max-width: 34ch; margin: 11px 0 13px; font-size: 12px; }
+.city-signal-link { position: relative; z-index: 1; display: inline-block; padding: 7px 10px; border: 1px solid var(--ink); background: var(--yellow); color: var(--ink) !important; font-size: 11px; font-weight: bold; text-decoration: none; box-shadow: 3px 3px 0 var(--ink); }
+.city-signal-link:hover { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+@media (max-width: 600px) {
+  .city-signal { right: 14px; bottom: 14px; }
+  .city-signal-body { padding: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .city-signal, .city-signal-body::after, .city-signal-body h2 span { animation: none !important; }
+  .topline-secret { transition: none; }
+}
